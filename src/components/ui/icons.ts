@@ -38,6 +38,7 @@ export const icons = {
   close: { ios: "xmark", android: "close", web: "close" },
   share: { ios: "square.and.arrow.up", android: "ios_share", web: "ios_share" },
   bookmark: { ios: "bookmark", android: "bookmark", web: "bookmark" },
+  mail: { ios: "envelope", android: "mail", web: "mail" },
   lock: { ios: "lock", android: "lock", web: "lock" },
   eye: { ios: "eye", android: "visibility", web: "visibility" },
   eyeOff: {
@@ -61,6 +62,7 @@ export const icons = {
     android: "check_circle",
     web: "check_circle",
   },
+  apple: { ios: "apple.logo", android: "phone_iphone", web: "phone_iphone" },
   error: { ios: "exclamationmark.circle.fill", android: "error", web: "error" },
 } as const satisfies Record<string, Exclude<SymbolViewProps["name"], string>>;
 

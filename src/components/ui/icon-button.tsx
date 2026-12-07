@@ -15,10 +15,12 @@ const variants = {
   muted: "bg-surface-muted",
   surface: "bg-surface", // on photos and colored background
   ghost: "", // inside fields and rows
+  outline: "border border-border bg-surface",
 } as const;
 
 const sizes = {
   md: { container: "size-14", icon: 24 },
+  nav: { container: "size-12", icon: 22 },
   sm: { container: "size-9", icon: 18 },
 };
 
