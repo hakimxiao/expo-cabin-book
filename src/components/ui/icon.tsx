@@ -1,4 +1,4 @@
-import { SymbolView, type SymbolViewProps } from "expo-symbols";
+import { SymbolView } from "expo-symbols";
 import medium from "expo-symbols/androidWeights/medium";
 import { styled } from "nativewind";
 
@@ -7,18 +7,8 @@ import { cn } from "@/lib/cn";
 import { icons, type IconName } from "./icons";
 import { tones, type Tone } from "./tones";
 
-function SymbolViewBase(props: SymbolViewProps) {
-  return <SymbolView {...props} />;
-}
-
-// Maps the `text-*` tone class to the symbol's tint, so icon colors come from tokens.
-const StyledSymbol = styled(SymbolViewBase, {
-  className: {
-    target: "style",
-    nativeStyleMapping: {
-      color: "tintColor",
-    },
-  },
+const StyledSymbol = styled(SymbolView, {
+  className: { target: "style", nativeStyleMapping: { color: "tintColor" } },
 });
 
 export function Icon({
@@ -30,14 +20,13 @@ export function Icon({
   name: IconName;
   size?: number;
   tone?: Tone;
-  /** Layout classes only; color comes from `tone`. */
+
   className?: string;
 }) {
   return (
     <StyledSymbol
       name={icons[name]}
       size={size}
-      // Medium matches the sheet's 2px line icons better than the default regular.
       weight={{ ios: "medium", android: medium }}
       className={cn(tones[tone], className)}
       style={{ width: size, height: size }}

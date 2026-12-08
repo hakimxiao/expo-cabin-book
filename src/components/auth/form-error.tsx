@@ -1,4 +1,4 @@
-import { Alert } from "../ui";
+import { Alert } from "@/components/ui";
 
 export function FormError({ message }: { message?: string }) {
   return message ? (

@@ -1,10 +1,11 @@
 import { Pressable, View } from "react-native";
-import { Text } from "../ui";
+
+import { Text } from "@/components/ui";
 
 export function AuthFooter({
+  prompt,
   action,
   onPress,
-  prompt,
   disabled,
 }: {
   prompt: string;

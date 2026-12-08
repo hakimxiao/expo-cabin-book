@@ -1,4 +1,3 @@
-// Konten onboarding dengan destinasi wisata Indonesia.
 export type Slide = {
   id: string;
   title: string;
@@ -13,23 +12,23 @@ const unsplash = (id: string) =>
 export const slides: Slide[] = [
   {
     id: "story",
-    title: "Temukan penginapan untuk setiap cerita perjalananmu",
-    body: "Mulai dari vila di tengah pegunungan hingga penginapan tepi pantai, roam membantumu menemukan tempat menginap yang istimewa untuk setiap perjalanan.",
-    image: unsplash("1516690561799-46d8f74f9abf"),
-    location: "Ubud, Bali",
+    title: "Find a stay that fits your story",
+    body: "From mountain cabins to oceanfront villas, roam helps you find unforgettable stays for every kind of trip.",
+    image: unsplash("1636886519725-6a048800b5b4"),
+    location: "Whistler, BC",
   },
   {
     id: "describe",
-    title: "Cukup ceritakan penginapan impianmu",
-    body: "Ceritakan tempat menginap yang kamu inginkan, seperti kabin nyaman dengan pemandangan pegunungan, dan roam akan mencarikan penginapan yang sesuai dengan keinginanmu.",
-    image: unsplash("1537996194471-e657df975ab4"),
-    location: "Nusa Penida, Bali",
+    title: "Just say what you're after",
+    body: "Describe your trip in one sentence, like a quiet cabin with a hot tub, and roam ranks the stays that fit.",
+    image: unsplash("1762254923872-5bdc4210eb90"),
+    location: "Aqaba, Jordan",
   },
   {
     id: "answers",
-    title: "Informasi langsung dari penginapan",
-    body: "Tanyakan tentang waktu check-in, kebijakan hewan peliharaan, fasilitas, atau pembatalan. Dapatkan jawaban berdasarkan informasi dan kebijakan resmi penginapan.",
-    image: unsplash("1500530855697-b586d89ba3ee"),
-    location: "Bromo, Jawa Timur",
+    title: "Answers straight from the stay",
+    body: "Ask about check-in, pets or cancellations and see the stay's own rules, word for word, with their source.",
+    image: unsplash("1473213430984-9b37e45cd8b1"),
+    location: "Skykomish, WA",
   },
 ];

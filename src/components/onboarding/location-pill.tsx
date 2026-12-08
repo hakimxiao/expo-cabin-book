@@ -1,4 +1,4 @@
-import { View, ViewStyle, type StyleProp } from "react-native";
+import { View, type StyleProp, type ViewStyle } from "react-native";
 
 import { Icon, Text } from "@/components/ui";
 import { cn } from "@/lib/cn";

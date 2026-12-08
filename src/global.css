@@ -12,6 +12,7 @@
   --color-primary-soft: #fef6dc; /* * */
   --color-lavender: #c9b4ff;
   --color-lavender-soft: #f3f0ff; /* * */
+  --color-lavender-muted: #e6dfff; /* * icon tile on lavender cards */
   --color-accent: #5b3df5; /* * */
   --color-ink: #0b0b1a;
   --color-ink-muted: #6b7280;
@@ -44,15 +45,27 @@
   --text-display: 56px;
   --text-display--line-height: 1; /* 56px */
   --text-display--letter-spacing: -1px; /* * */
+  --text-jumbo: 52px; /* * home headline */
+  --text-jumbo--line-height: 0.9; /* 47px; tighter clips the cap tops on iOS */
+  --text-jumbo--letter-spacing: -2px; /* * */
   --text-hero: 44px; /* * onboarding headline */
   --text-hero--line-height: 0.9545; /* 42px */
   --text-hero--letter-spacing: -1.5px; /* * */
-  --text-headline: 40px; /* auth headline */
+  --text-headline: 40px; /* * auth headline */
   --text-headline--line-height: 1; /* 40px */
-  --text-headline--letter-spacing: -1.5px; /*  */
+  --text-headline--letter-spacing: -1.5px; /* * */
   --text-heading: 28px;
   --text-heading--line-height: 1.2143; /* 34px */
   --text-heading--letter-spacing: -0.5px; /* * */
+  --text-stay-title: 30px; /* * stay details title */
+  --text-stay-title--line-height: 1.0667; /* 32px */
+  --text-stay-title--letter-spacing: -1px; /* * */
+  --text-stat: 22px; /* * profile stats */
+  --text-stat--line-height: 1.2727; /* 28px */
+  --text-stat--letter-spacing: -0.5px; /* * */
+  --text-card-title: 18px; /* * search result title */
+  --text-card-title--line-height: 1.0667; /* 19.2px */
+  --text-card-title--letter-spacing: -0.3px; /* * */
   --text-title: 20px; /* * */
   --text-title--line-height: 1.3; /* 26px */
   --text-subtitle: 16px; /* * */
@@ -61,6 +74,9 @@
   --text-body--line-height: 1.5; /* 24px */
   --text-lead: 16px; /* * onboarding body */
   --text-lead--line-height: 1.25; /* 20px */
+  /* Single-line TextInputs only. No line height on purpose: one makes iOS draw
+     a second line inside the field. */
+  --text-input: 17px; /* * search bar */
   --text-label: 15px; /* * */
   --text-label--line-height: 1.3333; /* 20px */
   --text-button: 17px;

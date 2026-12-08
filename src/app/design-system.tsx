@@ -36,16 +36,7 @@ const swatches = [
   { name: "lavender-soft", className: "bg-lavender-soft" },
 ];
 
-const iconSet: IconName[] = [
-  "home",
-  "search",
-  "heart",
-  "calendar",
-  "person",
-  "settings",
-  "pin",
-  "filters",
-];
+const iconSet: IconName[] = ["home", "search", "heart", "calendar", "person", "settings", "pin", "filters"];
 
 const categories: { label: string; icon: IconName }[] = [
   { label: "All Stays", icon: "home" },
@@ -67,9 +58,7 @@ export default function DesignSystem() {
   const [alerts, setAlerts] = useState({ success: true, danger: true });
 
   const toggleFilter = (label: string) =>
-    setFilters((f) =>
-      f.includes(label) ? f.filter((x) => x !== label) : [...f, label],
-    );
+    setFilters((f) => (f.includes(label) ? f.filter((x) => x !== label) : [...f, label]));
 
   return (
     <>
@@ -78,9 +67,7 @@ export default function DesignSystem() {
         className="flex-1 bg-surface-muted"
         contentContainerClassName="gap-4 px-5 py-6"
         ref={scrollRef}
-        onContentSizeChange={() =>
-          y && scrollRef.current?.scrollTo({ y: Number(y), animated: false })
-        }
+        onContentSizeChange={() => y && scrollRef.current?.scrollTo({ y: Number(y), animated: false })}
       >
         <Section title="Brand">
           <Text variant="display">roam</Text>
@@ -93,9 +80,7 @@ export default function DesignSystem() {
           <View className="flex-row flex-wrap gap-3">
             {swatches.map((s) => (
               <View key={s.name} className="w-24 gap-1">
-                <View
-                  className={`h-12 rounded-md corner-squircle ${s.className}`}
-                />
+                <View className={`h-12 rounded-md corner-squircle ${s.className}`} />
                 <Text variant="footnote" tone="muted">
                   {s.name}
                 </Text>
@@ -110,11 +95,7 @@ export default function DesignSystem() {
               <Text variant="footnote" tone="subtle">
                 {v}
               </Text>
-              <Text variant={v}>
-                {v === "display"
-                  ? "Find your next stay"
-                  : "Modern Cabin with Hot Tub"}
-              </Text>
+              <Text variant={v}>{v === "display" ? "Find your next stay" : "Modern Cabin with Hot Tub"}</Text>
             </View>
           ))}
         </Section>
@@ -140,12 +121,7 @@ export default function DesignSystem() {
             <IconButton icon="share" accessibilityLabel="Share" />
             <IconButton icon="search" accessibilityLabel="Search" />
             <IconButton icon="bookmark" accessibilityLabel="Bookmark" />
-            <IconButton
-              icon="arrowLeft"
-              variant="outline"
-              size="nav"
-              accessibilityLabel="Back"
-            />
+            <IconButton icon="arrowLeft" variant="outline" size="nav" accessibilityLabel="Back" />
           </View>
         </Section>
 
@@ -153,29 +129,13 @@ export default function DesignSystem() {
           <TextField
             icon="search"
             defaultValue="Cabins in California"
-            accessory={
-              <IconButton
-                icon="filters"
-                size="sm"
-                accessibilityLabel="Filters"
-                variant="ghost"
-              />
-            }
+            accessory={<IconButton icon="filters" size="sm" accessibilityLabel="Filters" variant="ghost" />}
           />
           <TextField icon="person" placeholder="Enter your name" />
           <TextField icon="person" defaultValue="Joanna Smith" />
           <TextField icon="lock" defaultValue="password1" secure />
-          <TextField
-            icon="mail"
-            label="Email address"
-            placeholder="you@example.com"
-          />
-          <TextField
-            icon="mail"
-            label="Email address"
-            defaultValue="not-an-email"
-            invalid
-          />
+          <TextField icon="mail" label="Email address" placeholder="you@example.com" />
+          <TextField icon="mail" label="Email address" defaultValue="not-an-email" invalid />
         </Section>
 
         <Section title="Filter chips">
@@ -207,10 +167,7 @@ export default function DesignSystem() {
         <Section title="Iconography">
           <View className="flex-row flex-wrap gap-3">
             {iconSet.map((name) => (
-              <View
-                key={name}
-                className="size-12 items-center justify-center rounded-full bg-surface-muted"
-              >
+              <View key={name} className="size-12 items-center justify-center rounded-full bg-surface-muted">
                 <Icon name={name} />
               </View>
             ))}
@@ -230,18 +187,8 @@ export default function DesignSystem() {
 
         <Section title="Toggles / steppers">
           <View className="flex-row items-center gap-6">
-            <Toggle
-              value={enabled}
-              onValueChange={setEnabled}
-              accessibilityLabel="Instant book"
-            />
-            <Stepper
-              value={guests}
-              onChange={setGuests}
-              min={1}
-              max={16}
-              accessibilityLabel="Guests"
-            />
+            <Toggle value={enabled} onValueChange={setEnabled} accessibilityLabel="Instant book" />
+            <Stepper value={guests} onChange={setGuests} min={1} max={16} accessibilityLabel="Guests" />
           </View>
         </Section>
 

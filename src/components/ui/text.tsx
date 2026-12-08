@@ -28,7 +28,6 @@ export type TextVariant = keyof typeof textVariants;
 export type TextProps = RNTextProps & {
   variant?: TextVariant;
   tone?: Tone;
-  /** Layout classes only; size, family and color come from `variant` and `tone`. */
   className?: string;
 };
 

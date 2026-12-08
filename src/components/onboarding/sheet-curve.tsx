@@ -4,30 +4,15 @@ import RNSvg, { Path } from "react-native-svg";
 
 const Svg = styled(RNSvg, { className: "style" });
 
-// Lets the fill come from a token class.
 const StyledPath = styled(Path, {
-  className: {
-    target: false,
-    nativeStyleMapping: { color: "fill" },
-  },
+  className: { target: false, nativeStyleMapping: { color: "fill" } },
 });
 
 export const SHEET_CURVE_HEIGHT = 64;
 
-/** The sheet's curved top edge: high at the left, sweeping down into a wide corner on the right. */
 export function SheetCurve({ className }: { className?: string }) {
   const { width: w } = useWindowDimensions();
   const h = SHEET_CURVE_HEIGHT;
-  // d di svg adalah attribut untuk menentukan sebuah bentuk di gambar
-
-  // | Perintah | Fungsi |
-  // |--------|--------|
-  // | `M` | Memindahkan posisi awal gambar (Move To) |
-  // | `L` | Membuat garis lurus (Line To) |
-  // | `Q` | Membuat kurva Bézier kuadratik |
-  // | `C` | Membuat kurva Bézier kubik |
-  // | `Z` | Menutup bentuk (Close Path) |
-
   const d = [
     `M0 ${h}`,
     "L0 28",

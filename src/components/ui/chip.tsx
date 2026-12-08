@@ -9,11 +9,11 @@ import { cn } from "@/lib/cn";
 
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
-import {} from "./text";
+import { Text } from "./text";
 
 const sizes = {
-  md: { container: "h-12 px-6,", text: "label", icon: 20 },
-  sm: { container: "h-11 px-4,", text: "footnote", icon: 18 },
+  md: { container: "h-12 px-6", text: "label", icon: 20 },
+  sm: { container: "h-11 px-4", text: "footnote", icon: 18 },
 } as const;
 
 const selectedTones = {
@@ -24,7 +24,6 @@ const selectedTones = {
 export type ChipProps = Omit<PressableProps, "children" | "style"> & {
   label: string;
   selected?: boolean;
-  /** Fill when selected: lavender for filters, primary for categories. */
   tone?: keyof typeof selectedTones;
   size?: keyof typeof sizes;
   icon?: IconName;
@@ -43,13 +42,10 @@ export function Chip({
   ...props
 }: ChipProps) {
   const s = sizes[size];
-
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{
-        selected: !!selected,
-      }}
+      accessibilityState={{ selected: !!selected }}
       className={cn(
         "flex-row items-center gap-2 rounded-full border active:opacity-70",
         s.container,
@@ -60,6 +56,7 @@ export function Chip({
       {...props}
     >
       {icon && <Icon name={icon} size={s.icon} />}
+      <Text variant={s.text}>{label}</Text>
     </Pressable>
   );
 }

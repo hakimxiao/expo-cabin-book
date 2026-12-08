@@ -18,7 +18,6 @@ export function Stepper({
   onChange: (value: number) => void;
   min?: number;
   max?: number;
-  /** What is being counted, e.g. "Guests". */
   accessibilityLabel: string;
   className?: string;
   style?: StyleProp<ViewStyle>;

@@ -1,12 +1,5 @@
 import { useState, type ReactNode, type Ref } from "react";
-import {
-  Pressable,
-  TextInput,
-  View,
-  type StyleProp,
-  type TextInputProps,
-  type ViewStyle,
-} from "react-native";
+import { Pressable, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 
 import { cn } from "@/lib/cn";
 
@@ -14,15 +7,13 @@ import { Icon } from "./icon";
 import type { IconName } from "./icons";
 import { Text } from "./text";
 
-export type TextFieldProps = Omit<
-  TextInputProps,
-  "style" | "secureTextEntry"
-> & {
+export type TextFieldProps = Omit<TextInputProps, "style" | "secureTextEntry"> & {
   icon?: IconName;
   /** Trailing control, e.g. a filter button on the search field. */
   accessory?: ReactNode;
   /** Masks the value and adds a show/hide toggle. */
   secure?: boolean;
+  /** Shown above the value, inside the field (the auth forms' two-line layout). */
   label?: string;
   invalid?: boolean;
   ref?: Ref<TextInput>;
@@ -48,7 +39,12 @@ export function TextField({
 
   const input = (
     <TextInput
-      className="h-full flex-1 font-jakarta text-body text-ink placeholder:text-ink-subtle selection:text-lavender"
+      ref={ref}
+      accessibilityLabel={label}
+      className={cn(
+        "font-jakarta text-body text-ink placeholder:text-ink-subtle selection:text-lavender",
+        label ? "h-6 py-0" : "h-full flex-1",
+      )}
       secureTextEntry={secure && !revealed}
       onFocus={(e) => {
         setFocused(true);
@@ -80,6 +76,7 @@ export function TextField({
       {label ? (
         <View className="flex-1">
           <Text variant="label">{label}</Text>
+          {input}
         </View>
       ) : (
         input

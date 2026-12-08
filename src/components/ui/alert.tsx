@@ -1,5 +1,7 @@
-import { cn } from "@/lib/cn";
 import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
+
+import { cn } from "@/lib/cn";
+
 import { Icon } from "./icon";
 import { Text } from "./text";
 
@@ -22,16 +24,11 @@ export function Alert({
   style?: StyleProp<ViewStyle>;
 }) {
   const t = tones[tone];
-
   return (
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      className={cn(
-        "min-h-12 flex-row items-center gap-3 rounded-md corner-squircle px-4 py-3",
-        t.container,
-        className,
-      )}
+      className={cn("min-h-12 flex-row items-center gap-3 rounded-md corner-squircle px-4 py-3", t.container, className)}
       style={style}
     >
       <Icon name={t.icon} size={28} tone={t.tone} />

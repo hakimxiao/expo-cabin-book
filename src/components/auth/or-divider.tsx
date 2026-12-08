@@ -1,5 +1,6 @@
 import { View } from "react-native";
-import { Text } from "../ui";
+
+import { Text } from "@/components/ui";
 
 export function OrDivider() {
   return (

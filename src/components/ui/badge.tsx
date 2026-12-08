@@ -37,7 +37,6 @@ export function Badge({
       )}
       style={style}
     >
-      {/* The star keeps the brand yellow, as in the sheet's "Guest favorite" tag. */}
       {icon && (
         <Icon
           name={icon}
@@ -45,7 +44,9 @@ export function Badge({
           tone={icon === "star" ? "primary" : t.text}
         />
       )}
-      <Text variant="caption" tone={t.text}></Text>
+      <Text variant="caption" tone={t.text}>
+        {label}
+      </Text>
     </View>
   );
 }

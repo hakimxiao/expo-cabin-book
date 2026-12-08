@@ -4,7 +4,6 @@ import {
   ActivityIndicator,
   Pressable,
   View,
-  type ActivityIndicatorProps,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
@@ -16,18 +15,9 @@ import { Icon } from "./icon";
 import type { IconName } from "./icons";
 import { Text } from "./text";
 
-function SpinnerBase(props: ActivityIndicatorProps) {
-  return <ActivityIndicator {...props} />;
-}
-
 // Lets the spinner take its color from a token class.
-const Spinner = styled(SpinnerBase, {
-  className: {
-    target: "style",
-    nativeStyleMapping: {
-      Color: "color",
-    },
-  },
+const Spinner = styled(ActivityIndicator, {
+  className: { target: "style", nativeStyleMapping: { color: "color" } },
 });
 
 const variants = {
@@ -47,9 +37,7 @@ export type ButtonProps = Omit<PressableProps, "children" | "style"> & {
   title: string;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
-  /** Leading mark next to the title, e.g. a provider logo. */
   icon?: ReactNode;
-  /** Pinned to the trailing edge, e.g. the arrow on "Book this stay". */
   trailingIcon?: IconName;
   loading?: boolean;
   className?: string;
@@ -75,10 +63,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={title}
-      accessibilityState={{
-        disabled: inactive,
-        busy: !!loading,
-      }}
+      accessibilityState={{ disabled: inactive, busy: !!loading }}
       disabled={inactive}
       className={cn(
         "flex-row items-center justify-center gap-3 rounded-full active:opacity-70",

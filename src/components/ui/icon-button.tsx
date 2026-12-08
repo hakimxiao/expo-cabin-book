@@ -13,8 +13,8 @@ import type { Tone } from "./tones";
 
 const variants = {
   muted: "bg-surface-muted",
-  surface: "bg-surface", // on photos and colored background
-  ghost: "", // inside fields and rows
+  surface: "bg-surface",
+  ghost: "",
   outline: "border border-border bg-surface",
 } as const;
 
@@ -22,11 +22,10 @@ const sizes = {
   md: { container: "size-14", icon: 24 },
   nav: { container: "size-12", icon: 22 },
   sm: { container: "size-9", icon: 18 },
-};
+} as const;
 
 export type IconButtonProps = Omit<PressableProps, "children" | "style"> & {
   icon: IconName;
-  // Required: icon-only controls have no visible label
   accessibilityLabel: string;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
@@ -50,10 +49,7 @@ export function IconButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{
-        disabled: !!disabled,
-        selected,
-      }}
+      accessibilityState={{ disabled: !!disabled, selected }}
       disabled={disabled}
       hitSlop={size === "sm" ? 6 : undefined}
       className={cn(

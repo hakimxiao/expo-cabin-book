@@ -1,7 +1,5 @@
 import type { SymbolViewProps } from "expo-symbols";
 
-// One registry so every screen uses the same glyph for the same idea.
-// SF Symbols on iOS, Material Symbols on Android and web.
 export const icons = {
   home: { ios: "house", android: "home", web: "home" },
   search: { ios: "magnifyingglass", android: "search", web: "search" },
@@ -20,11 +18,7 @@ export const icons = {
     web: "location_on",
   },
   filters: { ios: "slider.horizontal.3", android: "tune", web: "tune" },
-  arrowLeft: {
-    ios: "arrow.left",
-    android: "arrow_back",
-    web: "arrow_back",
-  },
+  arrowLeft: { ios: "arrow.left", android: "arrow_back", web: "arrow_back" },
   arrowRight: {
     ios: "arrow.right",
     android: "arrow_forward",
@@ -50,7 +44,7 @@ export const icons = {
   cabin: { ios: "tree", android: "forest", web: "forest" },
   beach: { ios: "water.waves", android: "waves", web: "waves" },
   city: { ios: "building.2", android: "apartment", web: "apartment" },
-  villa: { ios: "beach.umbrella", android: "villa", web: "villa" }, // SF Symbols has no palm tree
+  villa: { ios: "beach.umbrella", android: "villa", web: "villa" },
   pets: { ios: "pawprint.fill", android: "pets", web: "pets" },
   hotTub: { ios: "bathtub", android: "hot_tub", web: "hot_tub" },
   minus: { ios: "minus", android: "remove", web: "remove" },
