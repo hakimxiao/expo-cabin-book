@@ -1,10 +1,11 @@
 import { styled } from "nativewind";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import {
   ActivityIndicator,
   Pressable,
   View,
   type PressableProps,
+  type ActivityIndicatorProps,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
@@ -16,7 +17,7 @@ import type { IconName } from "./icons";
 import { Text } from "./text";
 
 // Lets the spinner take its color from a token class.
-const Spinner = styled(ActivityIndicator, {
+const Spinner = styled(ActivityIndicator as ComponentType<ActivityIndicatorProps>, {
   className: { target: "style", nativeStyleMapping: { color: "color" } },
 });
 

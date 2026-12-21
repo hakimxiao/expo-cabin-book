@@ -1,10 +1,23 @@
-import { GlassView as RNGlassView, isLiquidGlassAvailable } from "expo-glass-effect";
+import {
+  GlassView as RNGlassView,
+  isLiquidGlassAvailable,
+} from "expo-glass-effect";
 import { Image as RNImage } from "expo-image";
 import { useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { StatusBar } from "expo-status-bar";
+import type { ComponentType, ReactNode } from "react";
 import { useState } from "react";
-import { Pressable, ScrollView, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  View,
+  useWindowDimensions,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -19,7 +32,15 @@ import { motion } from "@/theme";
 
 // Third-party views need their className mapped to style.
 const Image = styled(RNImage, { className: "style" });
-const GlassView = styled(RNGlassView, { className: "style" });
+const GlassView = styled(
+  RNGlassView as ComponentType<{
+    className?: string;
+    isInteractive?: boolean;
+    children?: ReactNode;
+    style?: StyleProp<ViewStyle>;
+  }>,
+  { className: "style" },
+);
 
 const glass = isLiquidGlassAvailable();
 

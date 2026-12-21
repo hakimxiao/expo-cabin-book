@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useRef, useState, type ReactNode } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, View, type ScrollViewInstance } from "react-native";
 
 import {
   Alert,
@@ -14,6 +14,7 @@ import {
   Text,
   TextField,
   Toggle,
+  icons,
   textVariants,
   type IconName,
   type TextVariant,
@@ -36,7 +37,7 @@ const swatches = [
   { name: "lavender-soft", className: "bg-lavender-soft" },
 ];
 
-const iconSet: IconName[] = ["home", "search", "heart", "calendar", "person", "settings", "pin", "filters"];
+const iconSet = Object.keys(icons) as IconName[];
 
 const categories: { label: string; icon: IconName }[] = [
   { label: "All Stays", icon: "home" },
@@ -49,7 +50,7 @@ const categories: { label: string; icon: IconName }[] = [
 export default function DesignSystem() {
   // Dev aid: open with ?y=<offset> to land on a section when taking screenshots.
   const { y } = useLocalSearchParams<{ y?: string }>();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [filters, setFilters] = useState(["Cabins"]);
   const [category, setCategory] = useState("All Stays");
   const [view, setView] = useState<"list" | "map">("list");
@@ -167,8 +168,13 @@ export default function DesignSystem() {
         <Section title="Iconography">
           <View className="flex-row flex-wrap gap-3">
             {iconSet.map((name) => (
-              <View key={name} className="size-12 items-center justify-center rounded-full bg-surface-muted">
-                <Icon name={name} />
+              <View key={name} className="w-20 items-center gap-1 rounded-lg bg-surface-muted p-2">
+                <View className="size-10 items-center justify-center">
+                  <Icon name={name} />
+                </View>
+                <Text variant="footnote" tone="muted" className="text-center">
+                  {name}
+                </Text>
               </View>
             ))}
           </View>

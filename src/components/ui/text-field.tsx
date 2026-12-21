@@ -1,5 +1,13 @@
 import { useState, type ReactNode, type Ref } from "react";
-import { Pressable, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
+import {
+  Pressable,
+  TextInput,
+  View,
+  type StyleProp,
+  type TextInputInstance,
+  type TextInputProps,
+  type ViewStyle,
+} from "react-native";
 
 import { cn } from "@/lib/cn";
 
@@ -7,7 +15,10 @@ import { Icon } from "./icon";
 import type { IconName } from "./icons";
 import { Text } from "./text";
 
-export type TextFieldProps = Omit<TextInputProps, "style" | "secureTextEntry"> & {
+export type TextFieldProps = Omit<
+  TextInputProps,
+  "style" | "secureTextEntry"
+> & {
   icon?: IconName;
   /** Trailing control, e.g. a filter button on the search field. */
   accessory?: ReactNode;
@@ -16,7 +27,7 @@ export type TextFieldProps = Omit<TextInputProps, "style" | "secureTextEntry"> &
   /** Shown above the value, inside the field (the auth forms' two-line layout). */
   label?: string;
   invalid?: boolean;
-  ref?: Ref<TextInput>;
+  ref?: Ref<TextInputInstance>;
   className?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -42,9 +53,12 @@ export function TextField({
       ref={ref}
       accessibilityLabel={label}
       className={cn(
-        "font-jakarta text-body text-ink placeholder:text-ink-subtle selection:text-lavender",
-        label ? "h-6 py-0" : "h-full flex-1",
+        "font-jakarta text-input text-ink placeholder:text-ink-subtle selection:text-lavender",
+        label ? "h-10 py-0" : "h-full flex-1",
       )}
+      style={{ includeFontPadding: false }}
+      textAlignVertical="center"
+      underlineColorAndroid="transparent"
       secureTextEntry={secure && !revealed}
       onFocus={(e) => {
         setFocused(true);
@@ -62,7 +76,7 @@ export function TextField({
     <View
       className={cn(
         "flex-row items-center rounded-lg corner-squircle border-2",
-        label ? "h-16 gap-7 px-5" : "h-14 gap-3 px-4",
+        label ? "h-19 gap-7 px-5" : "h-14 gap-3 px-4",
         invalid
           ? "border-danger bg-danger-soft"
           : focused

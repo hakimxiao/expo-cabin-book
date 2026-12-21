@@ -1,7 +1,7 @@
 import { useSignIn } from "@clerk/expo";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { View, type TextInput } from "react-native";
+import { View, type TextInputInstance } from "react-native";
 
 import { AuthFooter } from "@/components/auth/auth-footer";
 import { AuthScreen } from "@/components/auth/auth-screen";
@@ -10,7 +10,7 @@ import { OrDivider } from "@/components/auth/or-divider";
 import { SocialButtons } from "@/components/auth/social-buttons";
 import { Button, TextField } from "@/components/ui";
 import { authErrorMessage } from "@/lib/auth/errors";
-import { finalizeOptions } from "@/lib/auth/session";
+import { finalizeOption } from "@/lib/auth/session";
 import { firstError, validateSignIn, type FieldErrors } from "@/lib/auth/validate";
 
 type Field = "email" | "password";
@@ -18,7 +18,7 @@ type Field = "email" | "password";
 export default function SignIn() {
   const router = useRouter();
   const { signIn } = useSignIn();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   const [values, setValues] = useState<Record<Field, string>>({ email: "", password: "" });
   const [errors, setErrors] = useState<FieldErrors<Field>>({});
@@ -46,7 +46,7 @@ export default function SignIn() {
       if (error) return setAuthError(authErrorMessage(error));
 
       if (signIn.status === "complete") {
-        const { error: unfinished } = await signIn.finalize(finalizeOptions);
+        const { error: unfinished } = await signIn.finalize(finalizeOption);
         if (unfinished) setAuthError(authErrorMessage(unfinished));
         return;
       }

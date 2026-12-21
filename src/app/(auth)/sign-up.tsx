@@ -1,7 +1,7 @@
 import { useSignUp } from "@clerk/expo";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { View, type TextInput } from "react-native";
+import { View, type TextInputInstance } from "react-native";
 
 import { AuthFooter } from "@/components/auth/auth-footer";
 import { AuthScreen } from "@/components/auth/auth-screen";
@@ -10,17 +10,25 @@ import { OrDivider } from "@/components/auth/or-divider";
 import { SocialButtons } from "@/components/auth/social-buttons";
 import { Button, TextField } from "@/components/ui";
 import { authErrorMessage } from "@/lib/auth/errors";
-import { firstError, validateSignUp, type FieldErrors } from "@/lib/auth/validate";
+import {
+  firstError,
+  validateSignUp,
+  type FieldErrors,
+} from "@/lib/auth/validate";
 
 type Field = "name" | "email" | "password";
 
 export default function SignUp() {
   const router = useRouter();
   const { signUp } = useSignUp();
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
-  const [values, setValues] = useState<Record<Field, string>>({ name: "", email: "", password: "" });
+  const [values, setValues] = useState<Record<Field, string>>({
+    name: "",
+    email: "",
+    password: "",
+  });
   const [errors, setErrors] = useState<FieldErrors<Field>>({});
   const [authError, setAuthError] = useState<string>();
   const [submitting, setSubmitting] = useState(false);
@@ -78,7 +86,7 @@ export default function SignUp() {
       <TextField
         icon="person"
         label="Full name"
-        placeholder="e.g. Adrian Hajdin"
+        placeholder="e.g. Abu Solihin"
         value={values.name}
         onChangeText={edit("name")}
         invalid={!!errors.name}
@@ -126,9 +134,20 @@ export default function SignUp() {
         className="mt-3.5"
       />
       <FormError message={authError ?? firstError(errors)} />
-      <Button title="Create account" trailingIcon="arrowRight" loading={submitting} disabled={socialBusy} onPress={submit} className="mt-6" />
+      <Button
+        title="Create account"
+        trailingIcon="arrowRight"
+        loading={submitting}
+        disabled={socialBusy}
+        onPress={submit}
+        className="mt-6"
+      />
       <OrDivider />
-      <SocialButtons disabled={submitting} onBusyChange={setSocialBusy} onError={setAuthError} />
+      <SocialButtons
+        disabled={submitting}
+        onBusyChange={setSocialBusy}
+        onError={setAuthError}
+      />
       {/* Mount point for Clerk's bot protection; takes no space. */}
       <View nativeID="clerk-captcha" />
     </AuthScreen>

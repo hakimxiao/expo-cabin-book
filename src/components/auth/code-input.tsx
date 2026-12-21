@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, TextInput, View, type TextInputInstance } from "react-native";
 
 import { Text } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -17,7 +17,7 @@ export function CodeInput({
   invalid?: boolean;
   editable?: boolean;
 }) {
-  const input = useRef<TextInput>(null);
+  const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   const active = Math.min(value.length, LENGTH - 1);
 

@@ -1,10 +1,12 @@
 import { ClerkProvider, useAuth } from "@clerk/expo";
 import { tokenCache } from "@clerk/expo/token-cache";
+import { MaterialSymbols_500Medium } from "@expo-google-fonts/material-symbols/500Medium";
 import "../global.css";
 
-import { useFonts } from "expo-font";
+import { useFonts, type FontSource } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { Platform } from "react-native";
 import { useEffect } from "react";
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
@@ -15,12 +17,16 @@ if (!publishableKey) {
 
 SplashScreen.preventAutoHideAsync();
 
+const androidSymbolFonts: Record<string, FontSource> =
+  Platform.OS === "android" ? { MaterialSymbols_500Medium } : {};
+
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     "PlusJakartaSans-Regular": require("@/assets/fonts/PlusJakartaSans-Regular.ttf"),
     "PlusJakartaSans-Medium": require("@/assets/fonts/PlusJakartaSans-Medium.ttf"),
     "PlusJakartaSans-SemiBold": require("@/assets/fonts/PlusJakartaSans-SemiBold.ttf"),
     "PlusJakartaSans-Bold": require("@/assets/fonts/PlusJakartaSans-Bold.ttf"),
+    ...androidSymbolFonts,
   });
   const fontsReady = loaded || !!error;
 

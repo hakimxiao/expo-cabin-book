@@ -8,7 +8,7 @@ import { CodeInput } from "@/components/auth/code-input";
 import { FormError } from "@/components/auth/form-error";
 import { Alert, Button } from "@/components/ui";
 import { authErrorMessage } from "@/lib/auth/errors";
-import { finalizeOptions } from "@/lib/auth/session";
+import { finalizeOption } from "@/lib/auth/session";
 import { validateCode } from "@/lib/auth/validate";
 
 const RESEND_SECONDS = 30;
@@ -54,13 +54,13 @@ export default function Verify() {
         const { error: failed } = await signIn.mfa.verifyEmailCode({ code: value });
         if (failed) return setError(authErrorMessage(failed));
         if (signIn.status !== "complete") return setError(authErrorMessage(undefined));
-        const { error: unfinished } = await signIn.finalize(finalizeOptions);
+        const { error: unfinished } = await signIn.finalize(finalizeOption);
         if (unfinished) setError(authErrorMessage(unfinished));
       } else {
         const { error: failed } = await signUp.verifications.verifyEmailCode({ code: value });
         if (failed) return setError(authErrorMessage(failed));
         if (signUp.status !== "complete") return setError(authErrorMessage(undefined));
-        const { error: unfinished } = await signUp.finalize(finalizeOptions);
+        const { error: unfinished } = await signUp.finalize(finalizeOption);
         if (unfinished) setError(authErrorMessage(unfinished));
       }
     } catch (e) {

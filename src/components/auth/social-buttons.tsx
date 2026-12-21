@@ -1,7 +1,13 @@
 import { useSSO } from "@clerk/expo";
 import { styled } from "nativewind";
-import { useState, type ReactNode } from "react";
-import { ActivityIndicator, Platform, Pressable, View } from "react-native";
+import { useState, type ComponentType, type ReactNode } from "react";
+import {
+  ActivityIndicator,
+  Platform,
+  Pressable,
+  View,
+  type ActivityIndicatorProps,
+} from "react-native";
 
 import { GoogleMark } from "@/components/onboarding/google-mark";
 import { Icon, Text } from "@/components/ui";
@@ -9,7 +15,7 @@ import { authErrorMessage } from "@/lib/auth/errors";
 
 type Provider = "oauth_google" | "oauth_apple";
 
-const Spinner = styled(ActivityIndicator, {
+const Spinner = styled(ActivityIndicator as ComponentType<ActivityIndicatorProps>, {
   className: { target: "style", nativeStyleMapping: { color: "color" } },
 });
 

@@ -2,6 +2,7 @@ import type { SymbolViewProps } from "expo-symbols";
 
 export const icons = {
   home: { ios: "house", android: "home", web: "home" },
+  homeFill: { ios: "house.fill", android: "home", web: "home" },
   search: { ios: "magnifyingglass", android: "search", web: "search" },
   heart: { ios: "heart", android: "favorite", web: "favorite" },
   calendar: {
@@ -19,6 +20,11 @@ export const icons = {
   },
   filters: { ios: "slider.horizontal.3", android: "tune", web: "tune" },
   arrowLeft: { ios: "arrow.left", android: "arrow_back", web: "arrow_back" },
+  arrowUpRight: {
+    ios: "arrow.up.right",
+    android: "north_east",
+    web: "north_east",
+  },
   arrowRight: {
     ios: "arrow.right",
     android: "arrow_forward",
@@ -40,11 +46,12 @@ export const icons = {
     android: "visibility_off",
     web: "visibility_off",
   },
+  sparkles: { ios: "sparkles", android: "auto_awesome", web: "auto_awesome" },
   star: { ios: "star.fill", android: "star", web: "star" },
-  cabin: { ios: "tree", android: "forest", web: "forest" },
+  cabin: { ios: "tree.fill", android: "forest", web: "forest" },
   beach: { ios: "water.waves", android: "waves", web: "waves" },
-  city: { ios: "building.2", android: "apartment", web: "apartment" },
-  villa: { ios: "beach.umbrella", android: "villa", web: "villa" },
+  city: { ios: "building.2.fill", android: "apartment", web: "apartment" },
+  villa: { ios: "beach.umbrella.fill", android: "villa", web: "villa" },
   pets: { ios: "pawprint.fill", android: "pets", web: "pets" },
   hotTub: { ios: "bathtub", android: "hot_tub", web: "hot_tub" },
   minus: { ios: "minus", android: "remove", web: "remove" },
