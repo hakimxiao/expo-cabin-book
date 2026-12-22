@@ -8,8 +8,6 @@ const messages: Record<string, string> = {
   verification_expired: "That code has expired. Tap Resend to get a new one.",
   form_password_pwned:
     "This password has appeared in a data breach. Choose a different one.",
-  form_password_length_too_short:
-    "Use at least 8 characters for your password.",
   too_many_requests: "Too many attempts. Wait a moment and try again.",
 };
 
