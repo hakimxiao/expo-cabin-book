@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useCanGoBack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
@@ -19,6 +19,7 @@ export function AuthScreen({
   footer: ReactNode;
 }) {
   const router = useRouter();
+  const canGoBack = useCanGoBack();
   const insets = useSafeAreaInsets();
 
   return (
@@ -37,7 +38,7 @@ export function AuthScreen({
       <StatusBar style="dark" />
       <View>
         <View className="-ml-1 h-12 flex-row items-center justify-between">
-          {router.canGoBack() ? (
+          {canGoBack ? (
             <IconButton
               icon="arrowLeft"
               variant="outline"

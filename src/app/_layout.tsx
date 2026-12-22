@@ -30,8 +30,18 @@ export default function RootLayout() {
   });
   const fontsReady = loaded || !!error;
 
+  useEffect(() => {
+    if (__DEV__ && error) {
+      console.error("Failed to load fonts:", error);
+    }
+  }, [error]);
+
   return (
-    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+    <ClerkProvider
+      publishableKey={publishableKey}
+      tokenCache={tokenCache}
+      unsafe_disableDevelopmentModeConsoleWarning={__DEV__}
+    >
       <RootNavigator fontsReady={fontsReady} />
     </ClerkProvider>
   );
