@@ -54,6 +54,8 @@ export function CodeInput({
         maxLength={LENGTH}
         accessibilityLabel="6-digit code"
         caretHidden
+        underlineColorAndroid="transparent"
+        importantForAutofill="yes"
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="absolute inset-0 text-surface opacity-0"

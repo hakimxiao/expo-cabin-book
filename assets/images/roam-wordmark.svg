@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 56" width="272" height="56">
+  <!-- r: geometric heavy stem + rounded arch shoulder -->
+  <path fill="#0B0B1A" d="M0 1h18v11.5C21.2 4.5 27.6 0 36 0h4v17.5h-5.5C24.5 17.5 19 22.8 19 32.5V55H0V1z" />
+  <!-- o: pure geometric circle with optical oval counter -->
+  <path fill="#0B0B1A" fill-rule="evenodd" d="M71 0c16.8 0 30 12.2 30 28S87.8 56 71 56 41 43.8 41 28 54.2 0 71 0zm0 16c-6.4 0-11 5.2-11 12s4.6 12 11 12 11-5.2 11-12-4.6-12-11-12z" />
+  <!-- a: single-story geometric round bowl + straight stem -->
+  <path fill="#0B0B1A" fill-rule="evenodd" d="M135.5 0c7.4 0 13.8 2.8 18.2 7.5V1H171v54h-17.3v-6.5C149.3 53.2 142.9 56 135.5 56 118.8 56 105 43.8 105 28S118.8 0 135.5 0zm3.2 16c-7.1 0-12.7 5.2-12.7 12s5.6 12 12.7 12c7.2 0 12.8-5.2 12.8-12s-5.6-12-12.8-12z" />
+  <!-- m: three heavy legs joined by two symmetric circular arches -->
+  <path fill="#0B0B1A" d="M178 1h17.8v7.2C199.4 3 205.4 0 212.8 0c8.1 0 14.5 3.6 18 10C234.8 3.6 241.5 0 249.6 0 263.4 0 272 9.4 272 24.4V55h-19V27.6c0-7.2-3.9-11.6-10-11.6-6.2 0-10.2 4.5-10.2 11.6V55h-19V27.6c0-7.2-3.9-11.6-10-11.6-6.2 0-10.2 4.5-10.2 11.6V55H178V1z" />
+</svg>

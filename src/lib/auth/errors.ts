@@ -11,7 +11,7 @@ const messages: Record<string, string> = {
   too_many_requests: "Too many attempts. Wait a moment and try again.",
 };
 
-const fallback = "Somenthing went wrong. Please try again.";
+const fallback = "Something went wrong. Please try again.";
 
 export function authErrorMessage(error: unknown) {
   if (!isClerkAPIResponseError(error)) return fallback;

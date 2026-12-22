@@ -1,11 +1,15 @@
-import { View } from "react-native";
+import { Image as RNImage } from "expo-image";
+import { styled } from "nativewind";
 
-import { Text } from "@/components/ui";
+const Image = styled(RNImage, { className: "style" });
 
 export function GoogleMark() {
   return (
-    <View className="size-6 items-center justify-center">
-      <Text variant="title">G</Text>
-    </View>
+    <Image
+      source={require("@/assets/images/google-logo.svg")}
+      contentFit="contain"
+      accessibilityIgnoresInvertColors
+      className="size-5"
+    />
   );
 }

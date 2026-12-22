@@ -121,7 +121,7 @@ export default function SignUp() {
         ref={passwordRef}
         icon="lock"
         label="Password"
-        placeholder="At least 8 characters"
+        placeholder="At least 15 characters"
         secure
         value={values.password}
         onChangeText={edit("password")}

@@ -5,6 +5,7 @@ export const tones = {
   subtle: "text-ink-subtle",
   inverse: "text-surface",
   primary: "text-primary",
+  lavender: "text-lavender",
   accent: "text-accent",
   success: "text-success",
   danger: "text-danger",

@@ -8,8 +8,8 @@ import { PressableScale, type PressableScaleProps } from "./pressable-scale";
 import { Text } from "./text";
 
 const sizes = {
-  md: { container: "h-12 ", text: "label", icon: 20 },
-  sm: { container: "h-11 ", text: "footnote", icon: 18 },
+  md: { container: "h-12", text: "label", icon: 20 },
+  sm: { container: "h-11", text: "footnote", icon: 18 },
 } as const;
 
 const selectedTones = {

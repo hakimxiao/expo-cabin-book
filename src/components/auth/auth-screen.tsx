@@ -1,11 +1,9 @@
 import { useCanGoBack, useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import type { ReactNode } from "react";
-import { ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { View } from "react-native";
 
 import { Wordmark } from "@/components/brand/wordmark";
-import { IconButton, Text } from "@/components/ui";
+import { IconButton, Screen, Text } from "@/components/ui";
 
 export function AuthScreen({
   title,
@@ -20,22 +18,16 @@ export function AuthScreen({
 }) {
   const router = useRouter();
   const canGoBack = useCanGoBack();
-  const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView
-      className="flex-1 bg-surface"
+    <Screen
+      edges={["top", "bottom"]}
+      topOffset={8}
+      bottomOffset={16}
       contentContainerClassName="grow justify-between px-6"
-      contentContainerStyle={{
-        paddingTop: insets.top + 8,
-        paddingBottom: insets.bottom + 16,
-      }}
-      contentInsetAdjustmentBehavior="never"
-      keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
       showsVerticalScrollIndicator={false}
     >
-      <StatusBar style="dark" />
       <View>
         <View className="-ml-1 h-12 flex-row items-center justify-between">
           {canGoBack ? (
@@ -60,6 +52,6 @@ export function AuthScreen({
         <View className="mt-6">{children}</View>
       </View>
       <View className="mt-10">{footer}</View>
-    </ScrollView>
+    </Screen>
   );
 }

@@ -1,4 +1,8 @@
-import { Text as RNText, type TextProps as RNTextProps } from "react-native";
+import {
+  Platform,
+  Text as RNText,
+  type TextProps as RNTextProps,
+} from "react-native";
 
 import { cn } from "@/lib/cn";
 
@@ -12,6 +16,9 @@ export const textVariants = {
   hero: "font-jakarta-bold text-hero",
   headline: "font-jakarta-bold text-headline",
   heading: "font-jakarta-bold text-heading",
+  stayTitle: "font-jakarta-bold text-stay-title",
+  stat: "font-jakarta-bold text-stat",
+  cardTitle: "font-jakarta-bold text-card-title",
   title: "font-jakarta-bold text-title",
   subtitle: "font-jakarta-semibold text-subtitle",
   body: "font-jakarta text-body",
@@ -26,6 +33,22 @@ export const textVariants = {
 
 export type TextVariant = keyof typeof textVariants;
 
+// On Android, CustomLineHeightSpan shrinks fm.bottom on the last line whenever
+// lineHeight < 1.26 * fontSize (Plus Jakarta Sans's natural span), clipping
+// descenders (y/g/j/p/q). Extra bottom padding restores canvas room for those
+// tails while a matching negative margin keeps outer spacing unchanged.
+const androidDescenderPad: Partial<Record<TextVariant, number>> = {
+  display: 10,
+  jumbo: 12,
+  hero: 10,
+  headline: 8,
+  heading: 3,
+  stayTitle: 6,
+  stat: 2,
+  cardTitle: 4,
+  lead: 2,
+};
+
 export type TextProps = RNTextProps & {
   variant?: TextVariant;
   tone?: Tone;
@@ -36,11 +59,20 @@ export function Text({
   variant = "body",
   tone = "ink",
   className,
+  style,
   ...props
 }: TextProps) {
+  const isAndroid = Platform.OS === "android";
+  const pad = isAndroid ? androidDescenderPad[variant] : undefined;
+
   return (
     <RNText
       className={cn(textVariants[variant], tones[tone], className)}
+      style={[
+        isAndroid ? { includeFontPadding: false } : undefined,
+        pad ? { paddingBottom: pad, marginBottom: -pad } : undefined,
+        style,
+      ]}
       {...props}
     />
   );

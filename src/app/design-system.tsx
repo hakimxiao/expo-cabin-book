@@ -1,7 +1,9 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useRef, useState, type ReactNode } from "react";
 import { ScrollView, View, type ScrollViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { GoogleMark } from "@/components/onboarding/google-mark";
 import {
   Alert,
   Badge,
@@ -50,6 +52,7 @@ const categories: { label: string; icon: IconName }[] = [
 export default function DesignSystem() {
   // Dev aid: open with ?y=<offset> to land on a section when taking screenshots.
   const { y } = useLocalSearchParams<{ y?: string }>();
+  const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [filters, setFilters] = useState(["Cabins"]);
   const [category, setCategory] = useState("All Stays");
@@ -66,7 +69,9 @@ export default function DesignSystem() {
       <Stack.Screen options={{ title: "Design system", headerShown: true }} />
       <ScrollView
         className="flex-1 bg-surface-muted"
-        contentContainerClassName="gap-4 px-5 py-6"
+        contentContainerClassName="gap-4 px-5 pt-6"
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+        contentInsetAdjustmentBehavior="never"
         ref={scrollRef}
         onContentSizeChange={() => y && scrollRef.current?.scrollTo({ y: Number(y), animated: false })}
       >
@@ -106,12 +111,7 @@ export default function DesignSystem() {
           <Button
             title="Continue with Google"
             variant="secondary"
-            // PLACEHOLDER: the Google "G" logo is not in assets/ yet.
-            icon={
-              <View className="size-6 items-center justify-center rounded-full bg-surface-muted">
-                <Text variant="footnote">G</Text>
-              </View>
-            }
+            icon={<GoogleMark />}
           />
           <View className="flex-row gap-3">
             <Button title="Loading" loading className="flex-1" />

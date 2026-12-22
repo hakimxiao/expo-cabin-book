@@ -66,6 +66,8 @@ export function SocialButtons({
     }
   };
 
+  const single = providers.length === 1;
+
   return (
     <View className="mt-3 gap-4">
       {providers.map((p) => {
@@ -78,9 +80,13 @@ export function SocialButtons({
             accessibilityState={{ disabled: inactive, busy: busy === p.id }}
             disabled={inactive}
             onPress={() => start(p.id)}
-            className="h-12 flex-row items-center gap-7 rounded-full border border-border bg-surface pl-18 active:opacity-70"
+            className={
+              single
+                ? "h-12 flex-row items-center justify-center gap-3 rounded-full border border-border bg-surface px-6 active:opacity-70"
+                : "h-12 flex-row items-center gap-7 rounded-full border border-border bg-surface pl-18 active:opacity-70"
+            }
           >
-            <View className="w-9 items-center">
+            <View className={single ? "items-center" : "w-9 items-center"}>
               {busy === p.id ? <Spinner className="text-ink" /> : p.mark}
             </View>
             <Text variant="buttonSecondary">{p.title}</Text>

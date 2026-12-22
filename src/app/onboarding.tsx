@@ -100,7 +100,10 @@ export default function Onboarding() {
       <View className="absolute inset-x-0 bottom-0" onLayout={(e) => setSheetHeight(e.nativeEvent.layout.height)}>
         <SheetCurve className="absolute top-0" />
         <View className="absolute inset-x-0 top-16 bottom-0 bg-surface" />
-        <View className="px-6 pt-7 pb-6">
+        <View
+          className="px-6 pt-7"
+          style={{ paddingBottom: Math.max(insets.bottom, 12) + 12 }}
+        >
           {/* The design insets dots and copy slightly from the buttons' edge. */}
           <View className="px-1.5">
             <PageDots count={slides.length} index={index} />

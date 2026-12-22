@@ -4,7 +4,7 @@ import * as Haptics from "expo-haptics";
 import { Ref } from "react";
 import { TextInput, View, type StyleProp, type TextInputInstance, type ViewStyle } from "react-native";
 
-export const PROMPT_SUGGESTION = "queit pet friendly cabin with hot tub";
+export const PROMPT_SUGGESTION = "quiet pet friendly cabin with hot tub";
 
 export function SearchPrompt({
   onChangeText,
@@ -48,6 +48,9 @@ export function SearchPrompt({
         returnKeyType="search"
         submitBehavior="blurAndSubmit"
         autoCorrect={false}
+        style={{ includeFontPadding: false }}
+        textAlignVertical="center"
+        underlineColorAndroid="transparent"
         className="h-full flex-1 font-jakarta-medium text-ink placeholder:text-ink selection:text-accent"
       />
       <PressableScale

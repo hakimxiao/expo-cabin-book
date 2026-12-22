@@ -1,6 +1,7 @@
 import { SymbolView } from "expo-symbols";
 import medium from "expo-symbols/androidWeights/medium";
 import { styled } from "nativewind";
+import type { StyleProp, ViewStyle } from "react-native";
 
 import { cn } from "@/lib/cn";
 
@@ -16,12 +17,13 @@ export function Icon({
   size = 24,
   tone = "ink",
   className,
+  style,
 }: {
   name: IconName;
   size?: number;
   tone?: Tone;
-
   className?: string;
+  style?: StyleProp<ViewStyle>;
 }) {
   return (
     <StyledSymbol
@@ -29,7 +31,7 @@ export function Icon({
       size={size}
       weight={{ ios: "medium", android: medium }}
       className={cn(tones[tone], className)}
-      style={{ width: size, height: size }}
+      style={[{ width: size, height: size }, style]}
     />
   );
 }
