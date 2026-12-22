@@ -51,14 +51,10 @@ export function AuthScreen({
           )}
           <Wordmark size="md" />
         </View>
-        <Text
-          variant="headline"
-          accessibilityRole="header"
-          className="mt-8 h-24"
-        >
+        <Text variant="headline" accessibilityRole="header" className="mt-8">
           {title}
         </Text>
-        <Text tone="muted" className="max-w-70 mb-2">
+        <Text tone="muted" className="mt-3 max-w-70">
           {body}
         </Text>
         <View className="mt-6">{children}</View>

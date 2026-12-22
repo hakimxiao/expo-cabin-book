@@ -77,7 +77,7 @@ Designs are attached in the chat. Screens must match them exactly: layout, spaci
 ## Design system
 
 - Tokens live only in `src/global.css` `@theme` (colors, 4px `--spacing`, fonts, `--text-*` ramp, radius, shadows); Tailwind's default palette, ramp, radii and shadows are cleared. JS-only values (motion) live in `src/theme/`. No hex, font size, or arbitrary `[..]` class outside `global.css`.
-- `--text-*--line-height` must be a unitless ratio: NativeWind multiplies it by the font size, so `px` values break layout.
+- `--text-*--line-height` must be a unitless ratio (NativeWind multiplies it by font size, so `px` values break layout) and at least `1.28` for Plus Jakarta Sans so Android's `CustomLineHeightSpan` never clips descenders (`y/g/j/p/q`).
 - Text goes through `<Text variant tone>` and icons through `<Icon name tone>` (expo-symbols, names registered in `src/components/ui/icons.ts`). Color is a `tone` prop, never a second `text-*` class, because conflicting classes resolve by CSS order.
 - Font is Plus Jakarta Sans (static TTFs in `assets/fonts/`), loaded with `useFonts` in the root layout behind the splash screen. Switch to the `expo-font` config plugin once the app runs on a development build. Weight comes from the family (`font-jakarta-bold`), never from `font-bold`.
 - Light mode only (`userInterfaceStyle: "light"`). Add dark values as `prefers-color-scheme` overrides of the same tokens.
